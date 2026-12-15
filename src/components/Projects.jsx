@@ -47,12 +47,12 @@ export default function Projects() {
           {FILTERS.map(([l], i) => (
             <button key={l} onClick={() => setF(i)} className={`font-mono text-xs px-4 py-2 rounded-full border transition-colors ${f === i ? "bg-gold text-ink-950 border-gold" : "border-ink-500 text-muted hover:text-cream hover:border-gold/40"}`}>{l}</button>
           ))}
-          <span className="font-mono text-xs text-muted self-center ml-2">{items.length} projets</span>
+          <span className="font-mono text-xs text-muted self-center ml-2">{items.length} projets<span className="sm:hidden"> · glisse →</span></span>
         </div>
-        <motion.div layout className="mt-10 grid sm:grid-cols-2 gap-5">
+        <motion.div layout className="mt-10 -mx-6 px-6 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:pb-0">
           <AnimatePresence mode="popLayout">
             {items.map((p) => (
-              <motion.div layout key={p.name} initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.94 }} transition={{ type: "spring", stiffness: 260, damping: 28 }}>
+              <motion.div layout key={p.name} className="shrink-0 w-[84%] snap-center sm:w-auto" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.94 }} transition={{ type: "spring", stiffness: 260, damping: 28 }}>
                 <Card p={p} />
               </motion.div>
             ))}
