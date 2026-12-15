@@ -1,9 +1,13 @@
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { GraduationCap, Briefcase } from "lucide-react";
 import { timeline } from "../data/content.js";
-import Reveal from "./Reveal.jsx";
 import SectionHeading from "./SectionHeading.jsx";
 
 export default function Timeline() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
   return (
     <section id="parcours" className="py-24 md:py-32 border-t border-ink-500/60">
       <div className="max-w-6xl mx-auto px-6 md:px-8">
@@ -18,8 +22,9 @@ export default function Timeline() {
           </span>
         </div>
 
-        <div className="relative mt-10 pl-8 md:pl-10">
+        <div ref={ref} className="relative mt-10 pl-8 md:pl-10">
           <div className="absolute left-[7px] md:left-[9px] top-2 bottom-2 w-px bg-ink-500" />
+          <motion.div style={{ scaleY: fill }} className="absolute left-[6px] md:left-[8px] top-2 bottom-2 w-[3px] origin-top rounded bg-gradient-to-b from-gold via-mint to-violet" />
 
           <div className="space-y-10">
             {timeline.items.map((item, i) => {
@@ -27,9 +32,10 @@ export default function Timeline() {
               const Icon = isExp ? Briefcase : GraduationCap;
               const color = isExp ? "mint" : "gold";
               return (
-                <Reveal key={item.title} delay={Math.min(i * 0.06, 0.3)} y={16}>
+                <motion.div key={item.title} initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: false, margin: "-12% 0px -12% 0px" }} transition={{ type: "spring", stiffness: 120, damping: 20 }}>
                   <div className="relative">
-                    <span
+                    <motion.span
+                      initial={{ scale: 0.6 }} whileInView={{ scale: 1.25 }} viewport={{ once: false, margin: "-12% 0px -12% 0px" }} transition={{ type: "spring", stiffness: 300, damping: 15 }}
                       className={`absolute -left-[33px] md:-left-[41px] top-1 w-4 h-4 rounded-full border-2 flex items-center justify-center bg-ink-900 ${
                         color === "mint" ? "border-mint" : "border-gold"
                       }`}
@@ -39,7 +45,7 @@ export default function Timeline() {
                           color === "mint" ? "bg-mint" : "bg-gold"
                         }`}
                       />
-                    </span>
+                    </motion.span>
 
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 mb-1.5">
                       <h3 className="font-display text-lg text-cream font-medium flex items-center gap-2">
@@ -55,7 +61,7 @@ export default function Timeline() {
                       </p>
                     )}
                   </div>
-                </Reveal>
+                </motion.div>
               );
             })}
           </div>
