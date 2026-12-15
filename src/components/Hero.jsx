@@ -1,3 +1,4 @@
+import NetworkBg from "./NetworkBg.jsx";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
@@ -17,6 +18,7 @@ export default function Hero() {
       id="accueil"
       className="relative min-h-screen flex items-center pt-28 pb-20 md:pt-32 overflow-hidden bg-grid bg-grid-cell"
     >
+      <NetworkBg />
       <div
         className="pointer-events-none absolute inset-0 opacity-60"
         style={{

@@ -14,8 +14,7 @@ export const nav = [
   { label: "Compétences", href: "#competences" },
   { label: "Parcours", href: "#parcours" },
   { label: "Projets", href: "#projets" },
-  { label: "Blog", href: "/blog", isRoute: true },
-  { label: "Contact", href: "#contact" },
+  { label: "Blog", href: "#blog" },
 ];
 
 export const hero = {
@@ -193,12 +192,12 @@ export const projects = {
       url: "https://github.com/yann-Kouton/tp-devops-churn",
     },
     {
-      name: "BAT & PREFAB — Site, ERP & agent IA",
-      tag: "Full-stack freelance",
+      name: "BAT & PREFAB — Site web, ERP & agent IA",
+      tag: "Freelance · Livré",
       matchScore: 92,
       description:
-        "Site web et ERP sur mesure : clients et prospects, devis PDF, suivi de chantier (budget vs dépenses), fournisseurs, bons de commande, stock, factures et paiements. Un agent IA répond seul aux e-mails ou assiste l'équipe dans ses réponses.",
-      stack: ["React Native", "Expo", "Firestore", "Cloudinary", "Agent IA"],
+        "Site web de l'entreprise et ERP sur mesure déployé en local : un ordinateur fait office de serveur, lancé par de simples scripts .bat. Un agent IA répond seul aux e-mails de l'entreprise ou assiste l'équipe dans ses réponses.",
+      stack: ["Site web", "ERP sur mesure", "Déploiement local", "Agent IA"],
       url: "https://www.bat-prefab.com",
     },
     {

@@ -7,6 +7,8 @@ import Skills from "../components/Skills.jsx";
 import Timeline from "../components/Timeline.jsx";
 import Projects from "../components/Projects.jsx";
 import Contact from "../components/Contact.jsx";
+import Fx from "../components/Fx.jsx";
+import BlogCta from "../components/BlogCta.jsx";
 import Footer from "../components/Footer.jsx";
 
 export default function Home() {
@@ -21,6 +23,7 @@ export default function Home() {
 
   return (
     <div className="bg-ink-900 min-h-screen text-cream font-body overflow-x-hidden">
+      <Fx />
       <Nav />
       <main>
         <Hero />
@@ -28,6 +31,7 @@ export default function Home() {
         <Skills />
         <Timeline />
         <Projects />
+        <BlogCta />
         <Contact />
       </main>
       <Footer />

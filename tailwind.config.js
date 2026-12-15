@@ -38,6 +38,7 @@ export default {
         "grid-cell": "44px 44px",
       },
       keyframes: {
+        marquee: { "0%": { transform: "translateX(0)" }, "100%": { transform: "translateX(-50%)" } },
         pulseSoft: {
           "0%, 100%": { opacity: 0.35 },
           "50%": { opacity: 1 },
