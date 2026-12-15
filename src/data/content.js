@@ -16,7 +16,7 @@ export const nav = [
   { label: "Compétences", href: "#competences" },
   { label: "Parcours", href: "#parcours" },
   { label: "Projets", href: "#projets" },
-  { label: "Blog", href: "#blog" },
+  { label: "Blog", href: "/blog", isRoute: true },
 ];
 
 export const hero = {
