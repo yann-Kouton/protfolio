@@ -14,9 +14,9 @@ export default function Projects() {
           {projects.items.map((p, i) => (
             <Reveal key={p.name} delay={(i % 2) * 0.08 + Math.floor(i / 2) * 0.05} y={20}>
               <motion.a
-                href={p.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(p.url
+                  ? { href: p.url, target: "_blank", rel: "noopener noreferrer" }
+                  : { role: "group" })}
                 whileHover={{ y: -4 }}
                 transition={{ type: "spring", stiffness: 300, damping: 22 }}
                 className="group relative flex flex-col h-full rounded-2xl border border-ink-500 bg-ink-800/70 p-6 md:p-7 hover:border-gold/40 hover:bg-ink-700/60 transition-colors"
@@ -30,9 +30,11 @@ export default function Projects() {
                       {p.name}
                     </h3>
                   </div>
-                  <span className="shrink-0 mt-1 flex items-center justify-center w-8 h-8 rounded-full border border-ink-500 text-muted group-hover:border-gold group-hover:text-gold group-hover:rotate-45 transition-all duration-300">
-                    <ArrowUpRight size={15} />
-                  </span>
+                  {p.url && (
+                    <span className="shrink-0 mt-1 flex items-center justify-center w-8 h-8 rounded-full border border-ink-500 text-muted group-hover:border-gold group-hover:text-gold group-hover:rotate-45 transition-all duration-300">
+                      <ArrowUpRight size={15} />
+                    </span>
+                  )}
                 </div>
 
                 <p className="text-sm text-muted leading-relaxed mb-6 flex-1">

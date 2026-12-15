@@ -46,28 +46,28 @@ export const skills = {
   title: "Ma boîte à outils pensée pour livrer, pas pour collectionner.",
   groups: [
     {
-      name: "Programmation",
-      items: ["Python", "Git", "GitHub", "Docker", "JavaScript", "HTML", "CSS"],
+      name: "Data Science & ML",
+      items: ["Python", "pandas", "scikit-learn", "XGBoost", "PyTorch", "R (Shiny)", "Stata", "SHAP", "Grad-CAM"],
       accent: "gold",
     },
     {
-      name: "Outils scientifiques",
-      items: ["R", "Stata", "LaTeX", "Power BI"],
+      name: "Deep Learning, NLP & IA générative",
+      items: ["MLP", "CNN (ResNet50, EfficientNet)", "CamemBERT", "RAG (BM25, dense, hybride)", "LangChain", "Mistral / OpenAI / NVIDIA", "Agents IA"],
       accent: "mint",
     },
     {
-      name: "Gestion & Business",
-      items: ["Dolibarr", "Meta Business Suite", "Gestion de projet (PMI®)"],
+      name: "MLOps & déploiement",
+      items: ["FastAPI", "Docker Compose", "CI (ruff, pytest)", "Prometheus", "Vercel", "Streamlit", "Git", "GitHub"],
       accent: "violet",
     },
     {
-      name: "No-code / Design",
-      items: ["Canva", "WordPress", "Shopify", "Hostinger"],
+      name: "BI, bases de données & dev",
+      items: ["Power BI", "Tableau", "SQL / SGBD", "Firestore", "Supabase", "React", "React Native", "JavaScript"],
       accent: "gold",
     },
     {
-      name: "Bureautique",
-      items: ["Excel", "Word", "PowerPoint"],
+      name: "Gestion & outils",
+      items: ["Gestion de projet (PMI®)", "LaTeX", "Dolibarr", "Meta Business Suite", "Canva", "WordPress", "Shopify"],
       accent: "mint",
     },
   ],
@@ -79,9 +79,33 @@ export const timeline = {
   title: "Formation et expérience, en parallèle.",
   items: [
     {
+      date: "Juil. — Nov. 2026",
+      kind: "experience",
+      title: "CTO — Yamarché (à distance)",
+      place: "Startup en relance",
+      description:
+        "Architecture et pilotage du MVP : courses du marché vivrier, livraison à domicile et menus planifiés par IA selon le budget. Application à trois espaces (client, vendeur, admin), équipe technique de 4 personnes encadrée.",
+    },
+    {
+      date: "Juillet 2026",
+      kind: "experience",
+      title: "Stage d'immersion — Pharmacie Sainte Marie Majeure",
+      place: "Agence Emploi Jeunes",
+      description:
+        "Découverte du fonctionnement d'une officine et développement de l'application STEM : suivi patients, statistiques, messagerie, 6 rôles d'accès, assistant IA et SMS de rappel.",
+    },
+    {
+      date: "Fév. 2026 — Aujourd'hui",
+      kind: "experience",
+      title: "Développeur freelance — BAT & PREFAB",
+      place: "Site web, ERP et agent IA",
+      description:
+        "Site web et ERP sur mesure déployé en local, avec un agent IA qui répond seul aux e-mails de l'entreprise ou assiste l'équipe.",
+    },
+    {
       date: "Nov. 2025 — Aujourd'hui",
       kind: "formation",
-      title: "Master Data Science & IA",
+      title: "Master 2 Data Science",
       place: "Université Félix Houphouët-Boigny",
       description:
         "Modèles prédictifs (régression, classification), Deep Learning, statistiques avancées, administration SGBD, écosystème Big Data, NLP et IA générative.",
@@ -130,21 +154,101 @@ export const timeline = {
 
 export const projects = {
   eyebrow: "RÉALISATIONS",
-  title: "Sept problèmes concrets, résolus jusqu'au bout.",
+  title: "Des problèmes concrets, résolus jusqu'au bout.",
   items: [
+    {
+      name: "Yâmarché — MVP de la startup",
+      tag: "CTO · Produit & architecture",
+      matchScore: 97,
+      description:
+        "Première version (MVP) de la startup relancée : budgétisation des courses du marché vivrier, livraison à domicile sécurisée (QR code colis + code de confirmation), planification de menus par IA selon le budget. Application à trois espaces (client, vendeur, admin), pilotée avec une équipe technique de 4 personnes.",
+      stack: ["React", "Firebase", "Cloudinary", "Gemini", "Mistral"],
+      url: "https://yamarche.vercel.app/",
+    },
+    {
+      name: "Campus-IA UFHB",
+      tag: "RAG & NLP",
+      matchScore: 96,
+      description:
+        "Assistant conversationnel qui répond en français aux étudiants de l'UFHB à partir de 29 sources officielles, avec citations et refus explicite quand l'information manque. Comparaison BM25 / dense / hybride (RRF) ; intentions : TF-IDF + régression logistique (F1 macro 0,648) contre CamemBERT (0,604).",
+      stack: ["Python", "RAG", "CamemBERT", "React"],
+      url: "https://campus-ia-sophos-six.vercel.app/",
+    },
+    {
+      name: "Scoring Satisfaction — Aviation",
+      tag: "ML & déploiement",
+      matchScore: 95,
+      description:
+        "Classifieur de satisfaction passager (Gradient Boosting) : AUC 0,991 et accuracy 95,3 % sur 103 900 passagers, seuil optimisé par l'indice de Youden. Déployé avec une API FastAPI et un tableau de bord React.",
+      stack: ["scikit-learn", "FastAPI", "React", "Vercel"],
+      url: "https://scoring-gilt.vercel.app",
+    },
+    {
+      name: "Industrialisation d'un modèle de churn",
+      tag: "MLOps",
+      matchScore: 93,
+      description:
+        "Pipeline reproductible avec porte qualité avant déploiement, API conteneurisée, monitoring du trafic et intégration continue (lint + tests automatisés).",
+      stack: ["Docker Compose", "Prometheus", "pytest", "ruff", "CI"],
+      url: "https://github.com/yann-Kouton/tp-devops-churn",
+    },
+    {
+      name: "BAT & PREFAB — Site, ERP & agent IA",
+      tag: "Full-stack freelance",
+      matchScore: 92,
+      description:
+        "Site web et ERP sur mesure : clients et prospects, devis PDF, suivi de chantier (budget vs dépenses), fournisseurs, bons de commande, stock, factures et paiements. Un agent IA répond seul aux e-mails ou assiste l'équipe dans ses réponses.",
+      stack: ["React Native", "Expo", "Firestore", "Cloudinary", "Agent IA"],
+      url: "https://batprefab-erp.vercel.app",
+    },
+    {
+      name: "Peggy — agent IA de candidature",
+      tag: "Agents IA",
+      matchScore: 91,
+      description:
+        "Analyse l'écart entre une offre et un profil, rédige CV et lettre, calcule un score d'alignement des mots-clés en direct et propose les retouches en diff à relire. Simulation d'entretiens à l'écrit comme à l'oral ; n'invente jamais d'expérience.",
+      stack: ["React", "Node", "LLM", "Export PDF / DOCX"],
+      url: "https://peggy-ai-tech.vercel.app/",
+    },
+    {
+      name: "Défi IA Pathfinder — équipe SOPHOS",
+      tag: "Vision · En cours",
+      matchScore: 90,
+      description:
+        "Chef d'équipe (4 membres) dans un défi inter-universités UFHB / Université Rennes 2 : segmentation d'images, rôles et planning, validation des soumissions, suivi des expériences sur GitHub et split de validation figé (4 500 / 500).",
+      stack: ["Python", "Segmentation", "Deep Learning", "GitHub"],
+    },
+    {
+      name: "Classification de fèves de cacao",
+      tag: "Vision & ML",
+      matchScore: 90,
+      description:
+        "Classification en 3 classes : caractéristiques couleur et texture, KNN / SVM / Random Forest / XGBoost en validation croisée 5×3, CNN sur GPU, explicabilité SHAP et Grad-CAM, application Streamlit.",
+      stack: ["Python", "PyTorch", "XGBoost", "SHAP", "Streamlit"],
+      url: "https://kouton-et-madouce.streamlit.app/",
+    },
+    {
+      name: "Occupation des sols en Côte d'Ivoire",
+      tag: "Deep Learning",
+      matchScore: 89,
+      description:
+        "Six séries d'expériences sur un MLP (optimiseurs, régularisation, déséquilibre des classes), analyse des erreurs par SHAP et tableau de bord dont l'inférence s'exécute directement dans le navigateur.",
+      stack: ["MLP", "SHAP", "React", "Vite"],
+      url: "https://kouton-et-ouattara.vercel.app",
+    },
     {
       name: "SainteMM",
       tag: "IA appliquée à la santé",
-      matchScore: 96,
+      matchScore: 88,
       description:
-        "Plateforme de gestion de patients pour pharmaciens, avec assistant IA intégré : génération de formulaires de diagnostic, calcul de posologies et recherche médicale en temps réel sur le web.",
-      stack: ["React", "LLM", "RAG", "Recherche temps réel"],
+        "Application de suivi patients développée lors d'un stage en pharmacie : statistiques, messagerie, permissions signées, 6 rôles d'accès, assistant IA (posologies, recherche médicale) et SMS de rappel.",
+      stack: ["React", "Firebase", "Mistral", "SMS"],
       url: "https://saintemm.vercel.app/dashboard",
     },
     {
       name: "RH Pro+",
       tag: "NLP & scoring vectoriel",
-      matchScore: 94,
+      matchScore: 87,
       description:
         "Moteur de matching CV / offre : parsing de fichiers PDF, score de compatibilité par proximité vectorielle et sélection dynamique du top-N des candidats les plus pertinents.",
       stack: ["Python", "Embeddings", "ATS"],
@@ -153,47 +257,48 @@ export const projects = {
     {
       name: "Compare CI",
       tag: "Scraping & données temps réel",
-      matchScore: 91,
+      matchScore: 86,
       description:
-        "Agrégateur de prix intelligent : moteur de scraping multi-plateformes couplé à une stack Supabase, pour comparer les prix instantanément et préserver le pouvoir d'achat en Côte d'Ivoire.",
-      stack: ["Scraping", "Supabase", "Comparateur"],
+        "Agrégateur de prix : scraping de sites marchands ivoiriens, backend Python et application mobile pour comparer les prix instantanément et préserver le pouvoir d'achat.",
+      stack: ["Scraping", "Python", "Expo", "Vercel"],
       url: "https://esmelo-comparateur-ci.hf.space/",
+    },
+    {
+      name: "Économétrie Spatiale — Migrations et Instabilité",
+      tag: "Modélisation économétrique",
+      matchScore: 85,
+      description:
+        "Application Shiny présentant un modèle DSDM (Dynamic Spatial Durbin Model) : effets directs et indirects de la migration et du PIB sur l'instabilité sociale en Afrique subsaharienne, avec matrices de pondération spatiale (KNN, contiguïté, connectivité migratoire) et estimations GMM / MLE.",
+      stack: ["R", "Shiny", "DSDM", "GMM", "MLE"],
+      url: "https://esmel.shinyapps.io/econometrie/",
     },
     {
       name: "Estimation Immobilière",
       tag: "Machine Learning",
-      matchScore: 89,
+      matchScore: 84,
       description:
-        "Modèle prédictif de prix immobilier à partir de la localisation, la surface et le nombre de pièces — pipeline complet, du traitement des données brutes à l'optimisation du modèle.",
+        "Modèle prédictif de prix immobilier à partir de la localisation, la surface et le nombre de pièces — du traitement des données brutes à l'optimisation du modèle.",
       stack: ["Python", "Régression", "Feature engineering"],
       url: "https://esmelo-immo.hf.space/",
     },
     {
       name: "EduShare",
       tag: "Full-stack & temps réel",
-      matchScore: 88,
+      matchScore: 83,
       description:
-        "Plateforme collaborative académique pour le partage de ressources entre étudiants, avec chat en temps réel, notifications et interface responsive.",
+        "Plateforme collaborative académique de partage de ressources entre étudiants, avec chat en temps réel, notifications et interface responsive.",
       stack: ["Flask", "Supabase", "DaisyUI"],
       url: "https://esmelo-edushare.hf.space/",
     },
     {
-      name: "Scoring Satisfaction — Aviation",
-      tag: "Analyse prédictive",
-      matchScore: 85,
+      name: "Jeux de plateau — PWA",
+      tag: "Jeu en ligne & PWA",
+      matchScore: 82,
       description:
-        "Modèle de scoring de la satisfaction passager dans le secteur aérien, pour identifier les leviers d'amélioration de l'expérience client à partir de données d'enquête.",
-      stack: ["Python", "Modélisation", "Data viz"],
-      url: "https://esmel-soro.vercel.app/",
+        "Hub de jeux de stratégie traditionnels (carreau chinois, awalé) jouables en local ou en ligne avec comptes, salons, chat texte et vocal en temps réel ; installable comme application.",
+      stack: ["React", "Firebase", "PWA", "WebRTC"],
+      url: "https://oh-my-es.vercel.app/",
     },
-    {
-  "name": "Économétrie Spatiale — Migrations et Instabilité",
-  "tag": "Modélisation économétrique",
-  "matchScore": 90,
-  "description": "Application Shiny interactive présentant un modèle DSDM (Dynamic Spatial Durbin Model) pour analyser les effets directs et indirects de la migration et du PIB sur l'instabilité sociale en Afrique subsaharienne. Le modèle intègre des matrices de pondération spatiale (KNN, contiguïté, connectivité migratoire) et propose des estimations GMM et MLE avec calcul des impacts totaux, directs et indirects.",
-  "stack": ["R", "Shiny", "Économétrie spatiale", "DSDM", "GMM", "MLE"],
-  "url": "https://esmel.shinyapps.io/econometrie/"
-}
   ],
 };
 
