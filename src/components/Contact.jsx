@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, Github, MessageCircle } from "lucide-react";
 import { contact, profile, interests } from "../data/content.js";
 import Reveal from "./Reveal.jsx";
 
@@ -30,21 +30,20 @@ export default function Contact() {
             </Reveal>
 
             <Reveal delay={0.24}>
-              <div className="mt-9 flex flex-col sm:flex-row gap-4">
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gold text-ink-950 font-medium text-sm hover:bg-gold-soft transition-colors"
-                >
-                  <Mail size={16} />
-                  Écrire un email
-                </a>
-                <a
-                  href={`tel:${profile.phone.replace(/\s/g, "")}`}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-ink-500 text-cream font-medium text-sm hover:border-mint hover:text-mint transition-colors"
-                >
-                  <Phone size={16} />
-                  Appeler
-                </a>
+              <div className="mt-9 grid sm:grid-cols-2 gap-3 max-w-xl">
+                {[
+                  [Mail, "Email", profile.email, `mailto:${profile.email}`],
+                  [Phone, "Téléphone", profile.phone, `tel:${profile.phone.replace(/\s/g, "")}`],
+                  [MessageCircle, "WhatsApp", "Écrire un message", `https://wa.me/${profile.phone.replace(/\D/g, "")}`],
+                  [Linkedin, "LinkedIn", "Vignon Esmel Kouton", profile.linkedin],
+                  [Github, "GitHub", "yann-Kouton", profile.github],
+                ].map(([Icon, label, value, href]) => (
+                  <a key={label} href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group flex items-center gap-3 rounded-xl border border-ink-500 bg-ink-800/60 px-4 py-3 hover:border-gold/50 hover:-translate-y-0.5 transition-all">
+                    <span className="flex items-center justify-center w-9 h-9 rounded-full bg-ink-700 text-gold group-hover:bg-gold group-hover:text-ink-950 transition-colors"><Icon size={16} /></span>
+                    <span className="min-w-0"><span className="block font-mono text-[10px] uppercase tracking-wider text-muted">{label}</span><span className="block text-sm text-cream truncate">{value}</span></span>
+                  </a>
+                ))}
               </div>
             </Reveal>
 

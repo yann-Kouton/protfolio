@@ -5,6 +5,8 @@ export const profile = {
   location: "Marcory, Abidjan, Côte d'Ivoire",
   email: "koutonesmel@gmail.com",
   phone: "+225 07 16 74 52 06",
+  linkedin: "https://www.linkedin.com/in/vignon-esmel-kouton-5113a1284",
+  github: "https://github.com/yann-Kouton",
   tagline: "De l'algorithme à l'interface, sans perte de signal.",
 };
 

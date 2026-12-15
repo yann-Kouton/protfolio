@@ -25,6 +25,13 @@ function NavLink({ item, isHome, className, onClick }) {
   );
 }
 
+const goContact = (e, isHome, close) => {
+  if (!isHome) return close && close();
+  e.preventDefault();
+  close && close();
+  setTimeout(() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }), 60);
+};
+
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -69,6 +76,7 @@ export default function Nav() {
           ))}
           <a
             href={isHome ? "#contact" : "/#contact"}
+            onClick={(e) => goContact(e, isHome)}
             className="text-sm font-medium px-4 py-2 rounded-full border border-gold/40 text-gold hover:bg-gold hover:text-ink-950 transition-colors"
           >
             Contact
@@ -103,7 +111,7 @@ export default function Nav() {
                   className="py-3 text-base text-cream/90 border-b border-ink-500/40 last:border-none"
                 />
               ))}
-              <a href={isHome ? "#contact" : "/#contact"} onClick={() => setOpen(false)} className="mt-3 text-center py-3 rounded-full bg-gold text-ink-950 font-medium">Contact</a>
+              <a href={isHome ? "#contact" : "/#contact"} onClick={(e) => goContact(e, isHome, () => setOpen(false))} className="mt-3 text-center py-3 rounded-full bg-gold text-ink-950 font-medium">Contact</a>
             </div>
           </motion.div>
         )}
