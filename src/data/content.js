@@ -163,7 +163,7 @@ export const projects = {
       description:
         "Première version (MVP) de la startup relancée : budgétisation des courses du marché vivrier, livraison à domicile sécurisée (QR code colis + code de confirmation), planification de menus par IA selon le budget. Application à trois espaces (client, vendeur, admin), pilotée avec une équipe technique de 4 personnes.",
       stack: ["React", "Firebase", "Cloudinary", "Gemini", "Mistral"],
-      url: "https://yamarche.vercel.app/",
+      url: "https://www.yamarche.com",
     },
     {
       name: "Campus-IA UFHB",
@@ -199,7 +199,7 @@ export const projects = {
       description:
         "Site web et ERP sur mesure : clients et prospects, devis PDF, suivi de chantier (budget vs dépenses), fournisseurs, bons de commande, stock, factures et paiements. Un agent IA répond seul aux e-mails ou assiste l'équipe dans ses réponses.",
       stack: ["React Native", "Expo", "Firestore", "Cloudinary", "Agent IA"],
-      url: "https://batprefab-erp.vercel.app",
+      url: "https://www.bat-prefab.com",
     },
     {
       name: "Peggy — agent IA de candidature",
