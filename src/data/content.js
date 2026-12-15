@@ -180,7 +180,7 @@ export const projects = {
       description:
         "Classifieur de satisfaction passager (Gradient Boosting) : AUC 0,991 et accuracy 95,3 % sur 103 900 passagers, seuil optimisé par l'indice de Youden. Déployé avec une API FastAPI et un tableau de bord React.",
       stack: ["scikit-learn", "FastAPI", "React", "Vercel"],
-      url: "https://scoring-gilt.vercel.app",
+      url: "https://esmeloo.vercel.app/",
     },
     {
       name: "Industrialisation d'un modèle de churn",
